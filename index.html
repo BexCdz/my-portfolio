@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1120" />
+    <title>Rebecca Sarah Pearce | Frontend Developer</title>
+    <meta
+      name="description"
+      content="Rebecca Sarah Pearce, frontend developer near Barcelona. SheCodes graduate and NASA Space Apps 2026 participant, designing and building clean, thoughtful websites and interfaces."
+    />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, X...).
+         TODO after deploying: replace https://YOUR-DOMAIN with your real site address. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://YOUR-DOMAIN/" />
+    <meta property="og:title" content="Rebecca Sarah Pearce | Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Thoughtful websites & interfaces, built with care. SheCodes graduate, NASA Space Apps 2026, UKSEDS and SWAN."
+    />
+    <meta property="og:image" content="https://YOUR-DOMAIN/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rebecca Sarah Pearce, Frontend Developer: Thoughtful websites and interfaces, built with care." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Lets Netlify detect the contact form at deploy time (the visible form is rendered by React) -->
+    <form name="contact" data-netlify="true" netlify-honeypot="company" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="text" name="company" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

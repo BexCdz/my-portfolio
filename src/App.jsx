@@ -1,0 +1,42 @@
+import About from './components/About'
+import Contact from './components/Contact'
+import Experience from './components/Experience'
+import Hero from './components/Hero'
+import Marquee from './components/Marquee'
+import Navbar from './components/Navbar'
+import Projects from './components/Projects'
+import ScrollProgress from './components/ScrollProgress'
+import Skills from './components/Skills'
+import { profile } from './data'
+
+const year = new Date().getFullYear()
+
+export default function App() {
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-sm focus:text-abyss"
+      >
+        Skip to content
+      </a>
+      <ScrollProgress />
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <Marquee />
+        <About />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+      <footer className="border-t border-line py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-sm text-mist sm:flex-row">
+          <p>© {year} {profile.name}</p>
+          <a href="#top" className="link-underline pb-0.5 hover:text-ink">Back to top</a>
+        </div>
+      </footer>
+    </>
+  )
+}
