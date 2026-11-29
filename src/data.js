@@ -11,6 +11,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/rebecca-sarah-pearce-607b90131/',
   cvUrl: '/cv.pdf', // not shown on the site for now (Download CV button removed)
   photo: '/images/rebecca-portrait.webp',
+  avatar: '/images/rebecca-avatar.webp', // small face crop for the hero badge
   contactPhoto: '/images/rebecca-casual.webp',
 }
 
@@ -62,10 +63,10 @@ export const projects = [
       { src: '/images/mooncare/crew-select.webp', alt: 'Moon Care sign-in: choose your crew profile over a glowing lunar horizon' },
       { src: '/images/mooncare/dashboard.webp', alt: 'Moon Care dashboard: daily greeting, vitals summary, heart-rate ring and mood check-in' },
       { src: '/images/mooncare/telemetry.webp', alt: 'Daily care cards and morning telemetry with alerts for blood glucose, sleep and chloride' },
-      { src: '/images/mooncare/hydration.webp', alt: 'Animated hydration fountain that fills as the crew member drinks towards their daily goal', fit: 'contain' },
-      { src: '/images/mooncare/breathing.webp', alt: 'Guided breathing exercise with a hot-air balloon that floats away when finished', fit: 'contain' },
-      { src: '/images/mooncare/exercise.webp', alt: 'Animated exercise guide showing a squat with the muscles working highlighted', fit: 'contain' },
-      { src: '/images/mooncare/alert.webp', alt: 'Glucose out-of-range alert explaining the reading and what to do next', fit: 'contain' },
+      { src: '/images/mooncare/hydration.webp', alt: 'Animated hydration fountain that fills as the crew member drinks towards their daily goal' },
+      { src: '/images/mooncare/breathing.webp', alt: 'Guided breathing exercise with a hot-air balloon that floats away when finished' },
+      { src: '/images/mooncare/exercise.webp', alt: 'Animated exercise guide showing a squat with the muscles working highlighted' },
+      { src: '/images/mooncare/alert.webp', alt: 'Glucose out-of-range alert explaining the reading and what to do next' },
     ],
     liveUrl: 'https://mooncare.netlify.app',
     githubUrl: 'https://github.com/adoviguerav/mooncare',

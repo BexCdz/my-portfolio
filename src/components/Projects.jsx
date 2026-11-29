@@ -98,14 +98,21 @@ function FeaturedProject({ p, reverse }) {
             aria-label={`Enlarge screenshot: ${main.alt}`}
           >
             <TiltFrame aspect="aspect-[16/9]">
-              <img
-                key={main.src}
-                src={main.src}
-                alt={main.alt}
-                className={`fade-in h-full w-full object-center transition-transform duration-700 ease-out group-hover:scale-[1.02] ${
-                  main.fit === 'contain' ? 'object-contain p-4' : 'object-cover'
-                }`}
-              />
+              {/* Every screenshot is shown in full (never cropped) on a soft gradient stage */}
+              <div
+                className="h-full w-full p-3 sm:p-5"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(at 20% 15%, rgb(125 211 224 / 0.18), transparent 55%), radial-gradient(at 85% 90%, rgb(184 164 240 / 0.2), transparent 55%)',
+                }}
+              >
+                <img
+                  key={main.src}
+                  src={main.src}
+                  alt={main.alt}
+                  className="fade-in h-full w-full object-contain drop-shadow-[0_12px_24px_rgb(0_0_0/0.45)] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
+              </div>
             </TiltFrame>
           </button>
         </div>

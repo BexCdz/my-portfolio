@@ -37,7 +37,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
     >
       {current && (
         <figure className="relative">
-          <img src={current.src} alt={current.alt} className="max-h-[80vh] w-full rounded-xl object-contain" />
+          <img src={current.src} alt={current.alt} className="mx-auto max-h-[80vh] w-auto max-w-full rounded-xl object-contain" />
           <figcaption className="mt-4 flex items-center justify-between gap-4 text-sm text-mist">
             <span>{current.alt}</span>
             {many && (

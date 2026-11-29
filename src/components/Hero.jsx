@@ -121,12 +121,26 @@ export default function Hero() {
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="fade-in mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-sm text-mist backdrop-blur">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+          <p className="fade-in mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pr-5 pl-1.5 text-sm text-mist backdrop-blur">
+            <span className="relative shrink-0">
+              <span className="block rounded-full bg-gradient-to-br from-accent to-lavender p-[1.5px]">
+                <img
+                  src={profile.avatar}
+                  alt=""
+                  width="36"
+                  height="36"
+                  className="h-9 w-9 rounded-full border border-abyss object-cover"
+                />
+              </span>
+              {/* "Available" status dot */}
+              <span className="absolute -right-0.5 -bottom-0.5 flex h-3 w-3" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-abyss bg-accent" />
+              </span>
             </span>
-            {profile.name} · Available for work
+            <span>
+              <span className="text-ink">{profile.name}</span> · Available for work
+            </span>
           </p>
 
           <h1 id="hero-heading" className="font-serif text-5xl leading-[1.05] sm:text-7xl">
