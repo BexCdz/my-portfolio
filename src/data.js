@@ -9,7 +9,7 @@ export const profile = {
   email: 'rspearce92@gmail.com',
   github: 'https://github.com/BexCdz',
   linkedin: 'https://www.linkedin.com/in/rebecca-sarah-pearce-607b90131/',
-  cvUrl: '/cv.pdf', // put your CV at public/cv.pdf
+  cvUrl: '/cv.pdf', // not shown on the site for now (Download CV button removed)
   photo: '/images/rebecca-portrait.webp',
   contactPhoto: '/images/rebecca-casual.webp',
 }

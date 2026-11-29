@@ -59,25 +59,16 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
-          <a
-            href={profile.cvUrl}
-            download
-            className="hidden rounded-full border border-ink/25 px-5 py-2 text-sm transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-abyss sm:inline-block"
-          >
-            Download CV
-          </a>
-          <button
-            type="button"
-            className="p-2 text-mist hover:text-ink md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <CloseIcon /> : <MenuIcon />}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="p-2 text-mist hover:text-ink md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <CloseIcon /> : <MenuIcon />}
+        </button>
       </nav>
 
       {open && (
@@ -94,15 +85,6 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
-            <li className="pt-4">
-              <a
-                href={profile.cvUrl}
-                download
-                className="block rounded-full border border-ink/25 px-5 py-3 text-center text-sm hover:bg-ink hover:text-abyss"
-              >
-                Download CV
-              </a>
-            </li>
           </ul>
         </div>
       )}
