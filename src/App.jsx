@@ -8,18 +8,21 @@ import Projects from './components/Projects'
 import ScrollProgress from './components/ScrollProgress'
 import Services from './components/Services'
 import Skills from './components/Skills'
-import { profile } from './data'
+import WhatsAppButton from './components/WhatsAppButton'
+import { useData, useLang } from './i18n'
 
 const year = new Date().getFullYear()
 
 export default function App() {
+  const { t } = useLang()
+  const { profile } = useData()
   return (
     <>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-sm focus:text-abyss"
       >
-        Skip to content
+        {t.skip}
       </a>
       <ScrollProgress />
       <Navbar />
@@ -36,9 +39,10 @@ export default function App() {
       <footer className="border-t border-line py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-sm text-mist sm:flex-row">
           <p>© {year} {profile.name}</p>
-          <a href="#top" className="link-underline pb-0.5 hover:text-ink">Back to top</a>
+          <a href="#top" className="link-underline pb-0.5 hover:text-ink">{t.backToTop}</a>
         </div>
       </footer>
+      <WhatsAppButton />
     </>
   )
 }

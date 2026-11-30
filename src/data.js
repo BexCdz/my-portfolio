@@ -7,6 +7,7 @@ export const profile = {
   role: 'Frontend Developer',
   location: 'Based near Barcelona, Spain · Open to remote',
   email: 'rspearce92@gmail.com',
+  whatsapp: '+34711030502', // shown as a WhatsApp chat button (leave empty to hide)
   github: 'https://github.com/BexCdz',
   linkedin: 'https://www.linkedin.com/in/rebecca-sarah-pearce-607b90131/',
   cvUrl: '/cv.pdf', // not shown on the site for now (Download CV button removed)
@@ -74,7 +75,7 @@ export const projects = [
   {
     featured: true,
     badge: 'Featured design concept',
-    title: 'Aura & Brisa',
+    title: 'Brisa Brunch Club',
     type: 'Design concept · Beachfront brunch café, Salou',
     description:
       'A warm, editorial website concept for a fictional beachfront brunch café on the Costa Daurada. Terracotta and sage palette, Playfair Display headlines, a filterable menu, an atmosphere gallery and easy WhatsApp booking, designed to feel like a sunny morning by the sea, on desktop and mobile.',
@@ -89,9 +90,9 @@ export const projects = [
     ],
     stack: ['Google Stitch', 'Tailwind CSS', 'HTML', 'Responsive design', 'UI design'],
     // Shows a live, scaled-down preview of the page itself
-    previewUrl: '/designs/aura-brisa/index.html',
-    previewMobile: '/designs/aura-brisa/images/mobile-full.webp', // tall full-page mobile screenshot
-    liveUrl: '/designs/aura-brisa/index.html',
+    previewUrl: '/designs/brisa-brunch-club/index.html',
+    previewMobile: '/designs/brisa-brunch-club/images/mobile-full.webp', // tall full-page mobile screenshot
+    liveUrl: '/designs/brisa-brunch-club/index.html',
     liveLabel: 'View Live Design',
     githubUrl: null,
   },

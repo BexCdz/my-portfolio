@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
+import { useLang } from '../i18n'
 import { ArrowRightIcon, CloseIcon } from './Icons'
 
 // Full-size image viewer on the native <dialog>. Esc closes; arrow keys move between images.
 // images: [{ src, alt }]   index: number | null (null = closed)
 export default function Lightbox({ images, index, onChange, onClose }) {
   const ref = useRef(null)
+  const { t } = useLang()
   const open = index !== null && index !== undefined
   const many = images.length > 1
 
@@ -32,7 +34,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
       onClose={onClose}
       onKeyDown={onKeyDown}
       onClick={(e) => e.target === ref.current && onClose()}
-      aria-label={current?.alt ?? 'Image viewer'}
+      aria-label={current?.alt ?? t.lightbox.viewer}
       className="m-auto max-h-[92vh] w-[min(1100px,92vw)] overflow-visible bg-transparent p-0 backdrop:bg-abyss/90 backdrop:backdrop-blur-sm"
     >
       {current && (
@@ -48,10 +50,10 @@ export default function Lightbox({ images, index, onChange, onClose }) {
           </figcaption>
           {many && (
             <div className="mt-4 flex justify-center gap-3">
-              <button type="button" onClick={() => go(-1)} aria-label="Previous image" className={navBtn}>
+              <button type="button" onClick={() => go(-1)} aria-label={t.lightbox.prev} className={navBtn}>
                 <ArrowRightIcon width={18} height={18} className="rotate-180" />
               </button>
-              <button type="button" onClick={() => go(1)} aria-label="Next image" className={navBtn}>
+              <button type="button" onClick={() => go(1)} aria-label={t.lightbox.next} className={navBtn}>
                 <ArrowRightIcon width={18} height={18} />
               </button>
             </div>
@@ -59,7 +61,7 @@ export default function Lightbox({ images, index, onChange, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close image viewer"
+            aria-label={t.lightbox.close}
             className="absolute -top-4 -right-4 flex h-10 w-10 items-center justify-center rounded-full bg-ink text-abyss transition-colors hover:bg-accent"
           >
             <CloseIcon width={18} height={18} />

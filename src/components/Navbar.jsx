@@ -1,8 +1,37 @@
 import { useEffect, useState } from 'react'
-import { navLinks, profile } from '../data'
+import { useData, useLang } from '../i18n'
 import { CloseIcon, MenuIcon } from './Icons'
 
+// EN | ES switch
+function LanguageSwitch({ className = '' }) {
+  const { lang, setLang, t } = useLang()
+  return (
+    <div role="group" aria-label={t.language} className={`flex items-center rounded-full border border-line p-0.5 text-xs ${className}`}>
+      {[
+        ['en', 'EN', 'English'],
+        ['es', 'ES', 'Español'],
+      ].map(([code, short, name]) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          aria-pressed={lang === code}
+          aria-label={name}
+          onClick={() => setLang(code)}
+          className={`rounded-full px-2.5 py-1 font-medium transition-colors ${
+            lang === code ? 'bg-ink text-abyss' : 'text-mist hover:text-ink'
+          }`}
+        >
+          {short}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export default function Navbar() {
+  const { navLinks, profile } = useData()
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
@@ -23,7 +52,7 @@ export default function Navbar() {
     )
     sections.forEach((s) => observer.observe(s))
     return () => observer.disconnect()
-  }, [])
+  }, [navLinks])
 
   useEffect(() => {
     if (!open) return
@@ -38,12 +67,12 @@ export default function Navbar() {
         scrolled || open ? 'border-b border-line bg-abyss/90 backdrop-blur-md' : 'border-b border-transparent'
       }`}
     >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
         <a href="#top" className="font-serif text-2xl">
           {profile.shortName}
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 lg:flex">
           {navLinks.map((l) => (
             <li key={l.id}>
               <a
@@ -59,20 +88,23 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <button
-          type="button"
-          className="p-2 text-mist hover:text-ink md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? <CloseIcon /> : <MenuIcon />}
-        </button>
+        <div className="flex items-center gap-2">
+          <LanguageSwitch />
+          <button
+            type="button"
+            className="p-2 text-mist hover:text-ink lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t.menuClose : t.menuOpen}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line md:hidden">
+        <div id="mobile-menu" className="border-t border-line lg:hidden">
           <ul className="mx-auto flex max-w-6xl flex-col px-6 py-4">
             {navLinks.map((l) => (
               <li key={l.id}>

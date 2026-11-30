@@ -1,7 +1,8 @@
-import { services, workSteps } from '../data'
+import { useData, useLang, useWhatsAppLink } from '../i18n'
 import { ArrowRightIcon } from './Icons'
 import Reveal from './Reveal'
 import Section from './Section'
+import { WhatsAppIcon } from './WhatsAppButton'
 
 // Simple line icons, one per service
 const icons = [
@@ -16,13 +17,16 @@ const icons = [
 ]
 
 export default function Services() {
+  const { services, workSteps } = useData()
+  const { t } = useLang()
+  const whatsapp = useWhatsAppLink()
   return (
     <Section
       id="services"
       number="01"
-      label="Services"
-      title={<>Websites for local <em className="text-gradient">businesses</em></>}
-      intro="Everything a café, shop, studio or local service needs to look great online and win new customers, designed and built by one person who cares about the details."
+      label={t.services.label}
+      title={<>{t.services.title[0]} <em className="text-gradient">{t.services.title[1]}</em></>}
+      intro={t.services.intro}
     >
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {services.map((s, i) => (
@@ -46,9 +50,9 @@ export default function Services() {
       <div className="mt-20 grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-3">
           <h3 className="font-serif text-3xl">
-            How it <em className="text-gradient">works</em>
+            {t.services.how[0]} <em className="text-gradient">{t.services.how[1]}</em>
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-mist">Simple, friendly and no jargon, from first chat to launch day.</p>
+          <p className="mt-3 text-sm leading-relaxed text-mist">{t.services.howSub}</p>
         </Reveal>
 
         <ol className="grid gap-8 sm:grid-cols-2 md:col-span-9 lg:grid-cols-4">
@@ -64,17 +68,30 @@ export default function Services() {
 
       <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-gradient-to-r from-accent/[0.06] to-lavender/[0.08] p-8 sm:flex-row sm:items-center">
         <div>
-          <p className="font-serif text-3xl">Have a business that needs a website?</p>
-          <p className="mt-2 text-mist">Tell me about it. The first chat is free and there&apos;s no obligation.</p>
+          <p className="font-serif text-3xl">{t.services.ctaTitle}</p>
+          <p className="mt-2 text-mist">{t.services.ctaText}</p>
         </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-3">
+        {whatsapp && (
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-white transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            {t.services.ctaWhatsApp}
+          </a>
+        )}
         <a
           href="#contact"
           className="group relative inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-abyss"
         >
           <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-accent to-lavender transition-transform duration-500 ease-out group-hover:translate-x-0" />
-          <span className="relative">Let&apos;s talk</span>
+          <span className="relative">{t.services.ctaButton}</span>
           <ArrowRightIcon width={16} height={16} className="relative transition-transform duration-300 group-hover:translate-x-1" />
         </a>
+        </div>
       </Reveal>
     </Section>
   )

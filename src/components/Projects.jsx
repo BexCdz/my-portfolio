@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { projects } from '../data'
+import { useData, useLang } from '../i18n'
 import { ArrowRightIcon } from './Icons'
 import ImagePlaceholder from './ImagePlaceholder'
 import Lightbox from './Lightbox'
@@ -46,6 +46,7 @@ function TiltFrame({ children, aspect = 'aspect-[16/10]' }) {
 }
 
 function ProjectLink({ href, label, title, suffix }) {
+  const { t } = useLang()
   return (
     <a href={href} target="_blank" rel="noreferrer" className="group/link inline-flex items-center gap-2 text-ink hover:text-accent">
       <span className="link-underline pb-0.5">{label}</span>
@@ -54,24 +55,26 @@ function ProjectLink({ href, label, title, suffix }) {
         height={14}
         className="-rotate-45 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
       />
-      <span className="sr-only">{suffix} {title} (opens in new tab)</span>
+      <span className="sr-only">{suffix} {title} {t.projects.newTab}</span>
     </a>
   )
 }
 
 function Links({ p }) {
+  const { t } = useLang()
   return (
     <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-      {p.liveUrl && <ProjectLink href={p.liveUrl} label={p.liveLabel ?? "Live Demo"} suffix="of" title={p.title} />}
-      {p.githubUrl && <ProjectLink href={p.githubUrl} label="GitHub" suffix="repository for" title={p.title} />}
-      {p.videoUrl && <ProjectLink href={p.videoUrl} label="Watch Video" suffix="demonstration of" title={p.title} />}
+      {p.liveUrl && <ProjectLink href={p.liveUrl} label={p.liveLabel ?? t.projects.liveDemo} suffix="·" title={p.title} />}
+      {p.githubUrl && <ProjectLink href={p.githubUrl} label={t.projects.github} suffix="·" title={p.title} />}
+      {p.videoUrl && <ProjectLink href={p.videoUrl} label={t.projects.video} suffix="·" title={p.title} />}
     </div>
   )
 }
 
 function Stack({ items }) {
+  const { t } = useLang()
   return (
-    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tech stack">
+    <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.projects.techStack}>
       {items.map((t) => (
         <li key={t} className="rounded-full border border-line bg-white/[0.02] px-3 py-1 text-xs text-mist">
           {t}
@@ -82,6 +85,7 @@ function Stack({ items }) {
 }
 
 function FeaturedProject({ p, reverse }) {
+  const { t } = useLang()
   return (
     <Reveal as="article" className="group/featured grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div className={`lg:col-span-7 ${reverse ? 'lg:order-2' : ''}`}>
@@ -90,7 +94,7 @@ function FeaturedProject({ p, reverse }) {
             <TiltFrame aspect="aspect-[16/10]">
               <PreviewWithPhone p={p} />
             </TiltFrame>
-            <p className="mt-4 text-xs text-mist">Hover to scroll through the desktop and mobile designs · click to open the full design</p>
+            <p className="mt-4 text-xs text-mist">{t.projects.hoverHint}</p>
           </div>
         ) : (
           <FeaturedGallery p={p} />
@@ -99,14 +103,14 @@ function FeaturedProject({ p, reverse }) {
 
       <div className="lg:col-span-5">
         <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs tracking-[0.15em] text-accent uppercase">
-          <span aria-hidden="true">✦</span> {p.badge ?? 'Featured project'}
+          <span aria-hidden="true">✦</span> {p.badge ?? t.projects.featured}
         </p>
         <h3 className="mt-5 font-serif text-5xl">{p.title}</h3>
         <p className="mt-2 text-sm text-lavender">{p.type}</p>
         <p className="mt-5 leading-relaxed text-mist">{p.description}</p>
         {p.role && (
           <p className="mt-4 border-l-2 border-lavender/60 pl-4 text-sm leading-relaxed text-ink/90">
-            <span className="text-lavender">My role · </span>
+            <span className="text-lavender">{t.projects.myRole} · </span>
             {p.role}
           </p>
         )}
@@ -130,6 +134,7 @@ function FeaturedProject({ p, reverse }) {
 
 // Main screenshot + thumbnail strip + full-size viewer
 function FeaturedGallery({ p }) {
+  const { t } = useLang()
   const [active, setActive] = useState(0)
   const [viewer, setViewer] = useState(null)
   const main = p.gallery[active]
@@ -142,7 +147,7 @@ function FeaturedGallery({ p }) {
             type="button"
             onClick={() => setViewer(active)}
             className="block w-full cursor-zoom-in text-left"
-            aria-label={`Enlarge screenshot: ${main.alt}`}
+            aria-label={`${t.projects.enlarge}: ${main.alt}`}
           >
             <TiltFrame aspect="aspect-[16/9]">
               {/* Every screenshot is shown in full (never cropped) on a soft gradient stage */}
@@ -150,7 +155,7 @@ function FeaturedGallery({ p }) {
                 className="h-full w-full p-3 sm:p-5"
                 style={{
                   backgroundImage:
-                    'radial-gradient(at 20% 15%, rgb(125 211 224 / 0.18), transparent 55%), radial-gradient(at 85% 90%, rgb(184 164 240 / 0.2), transparent 55%)',
+                    'radial-gradient(at 20% 15%, rgb(232 180 138 / 0.18), transparent 55%), radial-gradient(at 85% 90%, rgb(217 130 107 / 0.2), transparent 55%)',
                 }}
               >
                 <img
@@ -164,13 +169,13 @@ function FeaturedGallery({ p }) {
           </button>
         </div>
 
-        <ul className={`mt-4 grid ${cols} gap-2 sm:gap-3`} aria-label={`${p.title} screenshots`}>
+        <ul className={`mt-4 grid ${cols} gap-2 sm:gap-3`} aria-label={`${p.title} · ${t.projects.screenshots}`}>
           {p.gallery.map((g, i) => (
             <li key={g.src}>
               <button
                 type="button"
                 onClick={() => setActive(i)}
-                aria-label={`Show screenshot ${i + 1}: ${g.alt}`}
+                aria-label={`${t.projects.showShot} ${i + 1}: ${g.alt}`}
                 aria-pressed={i === active}
                 className={`block aspect-[4/3] w-full overflow-hidden rounded-lg border transition-all duration-300 ${
                   i === active ? 'border-accent opacity-100' : 'border-line opacity-55 hover:opacity-100'
@@ -194,7 +199,7 @@ function PhoneScreens({ screens }) {
       className="flex h-full w-full items-center justify-center gap-4 bg-surface sm:gap-6"
       style={{
         backgroundImage:
-          'radial-gradient(at 25% 30%, rgb(125 211 224 / 0.25), transparent 55%), radial-gradient(at 80% 75%, rgb(184 164 240 / 0.3), transparent 55%)',
+          'radial-gradient(at 25% 30%, rgb(232 180 138 / 0.25), transparent 55%), radial-gradient(at 80% 75%, rgb(217 130 107 / 0.3), transparent 55%)',
       }}
     >
       {screens.map((s, i) => (
@@ -301,6 +306,7 @@ function ScrollingImage({ src, alt = '', seconds = 10, className = '' }) {
 // Desktop preview (live page or full-page screenshot) with an optional phone showing the mobile layout.
 // On hover both scroll through their designs; click opens the live page or the full-size design.
 function PreviewWithPhone({ p }) {
+  const { t } = useLang()
   const href = p.previewUrl ?? p.previewImage
   return (
     <a
@@ -308,7 +314,7 @@ function PreviewWithPhone({ p }) {
       target="_blank"
       rel="noreferrer"
       className="relative block h-full w-full"
-      aria-label={`Open the ${p.title} design (opens in new tab)`}
+      aria-label={`${t.projects.openDesign} ${p.title} ${t.projects.newTab}`}
     >
       {p.previewUrl ? (
         <LivePreview url={p.previewUrl} title={p.title} />
@@ -328,6 +334,7 @@ function PreviewWithPhone({ p }) {
 }
 
 function ProjectCard({ p, i }) {
+  const { t } = useLang()
   return (
     <article className="group">
       <TiltFrame>
@@ -339,7 +346,7 @@ function ProjectCard({ p, i }) {
           <ImagePlaceholder
             src={p.image}
             alt={p.imageAlt ?? `Screenshot of ${p.title}`}
-            label="Screenshot"
+            label={t.projects.screenshot}
             variant={i}
             className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
@@ -356,6 +363,8 @@ function ProjectCard({ p, i }) {
 }
 
 export default function Projects() {
+  const { projects } = useData()
+  const { t } = useLang()
   const featured = projects.filter((p) => p.featured)
   const others = projects.filter((p) => !p.featured)
 
@@ -363,9 +372,9 @@ export default function Projects() {
     <Section
       id="projects"
       number="03"
-      label="Projects"
-      title={<>Selected <em className="text-gradient">work</em></>}
-      intro="Websites and interfaces designed and built with attention to every detail."
+      label={t.projects.label}
+      title={<>{t.projects.title[0]} <em className="text-gradient">{t.projects.title[1]}</em></>}
+      intro={t.projects.intro}
     >
       <div className="space-y-28">
         {featured.map((p, i) => (

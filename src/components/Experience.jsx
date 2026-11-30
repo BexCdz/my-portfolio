@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { certificates, journey } from '../data'
+import { useData, useLang } from '../i18n'
 import Lightbox from './Lightbox'
 import Reveal from './Reveal'
 import Section from './Section'
 
-const certImages = certificates.map((c) => ({ src: c.image, alt: `${c.title} certificate, ${c.issuer}, ${c.date}` }))
-
 export default function Experience() {
+  const { certificates, journey } = useData()
+  const { t } = useLang()
+  const certImages = certificates.map((c) => ({ src: c.image, alt: `${c.title} · ${c.issuer} · ${c.date}` }))
   const listRef = useRef(null)
   const fillRef = useRef(null)
   const [openCert, setOpenCert] = useState(null)
@@ -37,9 +38,9 @@ export default function Experience() {
     <Section
       id="experience"
       number="04"
-      label="Experience"
-      title={<>The route that led me <em className="text-gradient">here</em></>}
-      intro="Every role before code taught me something I use when building interfaces today."
+      label={t.experience.label}
+      title={<>{t.experience.title[0]} <em className="text-gradient">{t.experience.title[1]}</em></>}
+      intro={t.experience.intro}
     >
       <div className="md:ml-[25%]">
         <ol ref={listRef} className="relative pl-10">
@@ -77,7 +78,7 @@ export default function Experience() {
         <div className="mt-24">
           <Reveal as="h3" className="mb-8 flex items-center gap-3 text-sm text-mist">
             <span aria-hidden="true" className="h-px w-8 bg-line" />
-            Certificates
+            {t.experience.certificates}
           </Reveal>
           <ul className="grid gap-6 sm:grid-cols-2">
             {certificates.map((c, i) => (
@@ -101,7 +102,7 @@ export default function Experience() {
                     <p className="mt-1 text-sm text-lavender">{c.issuer}</p>
                     <p className="mt-3 text-xs text-mist">{c.detail}</p>
                     <span className="mt-4 inline-block text-sm text-ink">
-                      <span className="link-underline pb-0.5">View certificate</span>
+                      <span className="link-underline pb-0.5">{t.experience.viewCert}</span>
                     </span>
                   </div>
                 </button>

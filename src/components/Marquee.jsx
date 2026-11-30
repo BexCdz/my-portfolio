@@ -1,17 +1,9 @@
-const items = [
-  'Websites',
-  'Cafés & restaurants',
-  'Shops & studios',
-  'Online bookings',
-  'Mobile-friendly',
-  'Found on Google',
-  'Website refreshes',
-  'Attention to detail',
-]
+import { useLang } from '../i18n'
 
-// Decorative scrolling band. The same skills are listed properly in the Skills section.
+// Decorative scrolling band. The same ideas are covered properly in the Services section.
 export default function Marquee() {
-  const row = [...items, ...items]
+  const { t } = useLang()
+  const row = [...t.marquee, ...t.marquee]
   return (
     <div aria-hidden="true" className="marquee overflow-hidden border-y border-line py-7">
       <div className="marquee-track flex w-max items-center gap-10">

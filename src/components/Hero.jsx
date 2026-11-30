@@ -1,29 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile } from '../data'
+import { useData, useLang } from '../i18n'
 import { ArrowRightIcon } from './Icons'
 import { hasFinePointer, useReducedMotion } from './motion'
 
-const highlights = [
-  'Websites for local businesses',
-  'Mobile-friendly & fast',
-  'Based near Barcelona',
-  'SheCodes Front-End graduate',
-]
-
-const audiences = ['cafés & restaurants', 'shops & boutiques', 'studios & salons', 'local services', 'anyone with an idea']
-
-const headline = [
-  { text: 'Beautiful' },
-  { text: 'websites' },
-  { text: 'for' },
-  { text: 'local' },
-  { text: 'businesses,' },
-  { text: 'built' },
-  { text: 'with' },
-  { text: 'care.', accent: true },
-]
-
 function FloatingCards() {
+  const c = useLang().t.hero.cards
   const layer = (depth) => ({
     transform: `translate3d(calc(var(--px, 0) * ${depth}px), calc(var(--py, 0) * ${depth}px), 0)`,
     transition: 'transform 0.4s ease-out',
@@ -33,42 +14,35 @@ function FloatingCards() {
       {/* Palette card */}
       <div className="absolute top-4 right-6 w-60" style={layer(18)}>
         <div className="glass float rounded-2xl p-5" style={{ animationDelay: '0s' }}>
-          <p className="text-xs tracking-widest text-mist uppercase">Brand palette</p>
+          <p className="text-xs tracking-widest text-mist uppercase">{c.palette}</p>
           <div className="mt-4 flex gap-2">
             {['#9D3E1A', '#FFB59C', '#536252', '#FCF9F4'].map((c) => (
               <span key={c} className="h-10 w-10 rounded-full border border-white/10" style={{ background: c }} />
             ))}
           </div>
-          <p className="mt-3 font-mono text-[11px] text-mist">Terracotta · Sage · Sand</p>
+          <p className="mt-3 font-mono text-[11px] text-mist">{c.paletteNames}</p>
         </div>
       </div>
 
       {/* Typography card */}
       <div className="absolute top-40 left-0 w-56" style={layer(30)}>
         <div className="glass float rounded-2xl p-5" style={{ animationDelay: '-2.5s' }}>
-          <p className="text-xs tracking-widest text-mist uppercase">Type</p>
+          <p className="text-xs tracking-widest text-mist uppercase">{c.type}</p>
           <p className="mt-2 font-serif text-6xl leading-none">
             A<span className="text-gradient italic">a</span>
           </p>
-          <p className="mt-3 text-xs text-mist">Headlines with character</p>
+          <p className="mt-3 text-xs text-mist">{c.typeNote}</p>
         </div>
       </div>
 
       {/* Component card */}
       <div className="absolute right-0 bottom-6 w-64" style={layer(12)}>
         <div className="glass float rounded-2xl p-5" style={{ animationDelay: '-4.5s' }}>
-          <div className="flex items-center justify-between">
-            <p className="flex items-center gap-2 text-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" /> Open today
-            </p>
-            <p className="text-xs text-mist">09:00 – 19:00</p>
-          </div>
-          <div className="mt-4 flex gap-2 text-[11px] text-mist">
-            <span className="rounded-full border border-white/10 px-2.5 py-1">Menu</span>
-            <span className="rounded-full border border-white/10 px-2.5 py-1">Find us</span>
-            <span className="rounded-full border border-white/10 px-2.5 py-1">Mobile ✓</span>
-          </div>
-          <div className="mt-4 rounded-full bg-gradient-to-r from-accent to-lavender py-2 text-center text-xs font-medium text-abyss">Book via WhatsApp</div>
+          {/* Example of a client's WhatsApp booking (illustration only) */}
+          <p className="text-xs tracking-widest text-mist uppercase">{c.chatTitle}</p>
+          <p className="mt-3 w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-white/10 px-3 py-2 text-xs">{c.chatIn}</p>
+          <p className="mt-2 ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-[#25D366]/25 px-3 py-2 text-xs">{c.chatOut}</p>
+          <div className="mt-4 rounded-full bg-gradient-to-r from-accent to-lavender py-2 text-center text-xs font-medium text-abyss">{c.book}</div>
         </div>
       </div>
     </div>
@@ -76,6 +50,9 @@ function FloatingCards() {
 }
 
 export default function Hero() {
+  const { profile } = useData()
+  const { t } = useLang()
+  const { headline, audiences, highlights } = t.hero
   const sectionRef = useRef(null)
   const reduced = useReducedMotion()
   const [index, setIndex] = useState(0)
@@ -85,7 +62,7 @@ export default function Hero() {
     if (reduced) return
     const id = setInterval(() => setIndex((i) => (i + 1) % audiences.length), 2400)
     return () => clearInterval(id)
-  }, [reduced])
+  }, [reduced, audiences.length])
 
   // Cursor spotlight + parallax (mouse/trackpad only)
   useEffect(() => {
@@ -115,7 +92,7 @@ export default function Hero() {
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="aurora-blob -top-32 -left-20 h-[32rem] w-[32rem] bg-accent" />
         <div className="aurora-blob top-1/4 -right-24 h-[30rem] w-[30rem] bg-lavender" style={{ animationDelay: '-8s' }} />
-        <div className="aurora-blob -bottom-40 left-1/3 h-[26rem] w-[26rem] bg-[#3b5bdb]" style={{ animationDelay: '-15s' }} />
+        <div className="aurora-blob -bottom-40 left-1/3 h-[26rem] w-[26rem] bg-[#8a4b2f]" style={{ animationDelay: '-15s' }} />
         <div className="hero-grid absolute inset-0" />
         <div className="spotlight absolute inset-0" />
         <div className="grain absolute inset-0" />
@@ -142,12 +119,12 @@ export default function Hero() {
               </span>
             </span>
             <span>
-              <span className="text-ink">{profile.name}</span> · Taking on new projects
+              <span className="text-ink">{t.hero.greeting}</span> · {t.hero.badge}
             </span>
           </p>
 
           <h1 id="hero-heading" className="font-serif text-5xl leading-[1.05] sm:text-7xl">
-            <span className="sr-only">Beautiful websites for local businesses, built with care.</span>
+            <span className="sr-only">{headline.map((w) => w.text).join(' ')}</span>
             <span aria-hidden="true">
               {headline.map((w, i) => (
                 <span key={i} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-bottom">
@@ -163,9 +140,9 @@ export default function Hero() {
           </h1>
 
           <p className="fade-in mt-8 text-xl text-mist sm:text-2xl" style={{ animationDelay: '900ms' }}>
-            <span className="sr-only">Designing and building for {audiences.join(', ')}.</span>
+            <span className="sr-only">{t.hero.designingFor} {audiences.join(', ')}.</span>
             <span aria-hidden="true">
-              Designing &amp; building for{' '}
+              {t.hero.designingFor}{' '}
               <span className="inline-block overflow-hidden align-bottom">
                 <span key={index} className="word-swap font-serif text-2xl text-ink italic sm:text-3xl">
                   {audiences[index]}
@@ -175,9 +152,7 @@ export default function Hero() {
           </p>
 
           <p className="fade-in mt-8 max-w-xl leading-relaxed text-mist" style={{ animationDelay: '1050ms' }}>
-            I design and build beautiful, mobile-friendly websites for cafés, shops, studios and local services around
-            Barcelona. With a keen eye for detail and a background in diving and teaching, I keep things calm, clear
-            and simple, from the first chat to launch day.
+            {t.hero.bio}
           </p>
 
           <div className="fade-in mt-12 flex flex-wrap items-center gap-8" style={{ animationDelay: '1200ms' }}>
@@ -186,16 +161,16 @@ export default function Hero() {
               className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-abyss"
             >
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-accent to-lavender transition-transform duration-500 ease-out group-hover:translate-x-0" />
-              <span className="relative">View My Work</span>
+              <span className="relative">{t.hero.viewWork}</span>
               <ArrowRightIcon width={16} height={16} className="relative transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a href="#contact" className="link-underline pb-1 text-sm text-ink">
-              Get in Touch
+              {t.hero.getInTouch}
             </a>
           </div>
 
           <ul
-            aria-label="Highlights"
+            aria-label={t.hero.highlightsLabel}
             className="fade-in mt-14 flex max-w-xl flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-sm text-mist"
             style={{ animationDelay: '1350ms' }}
           >
@@ -214,11 +189,11 @@ export default function Hero() {
       </div>
 
       <a
-        href="#about"
-        aria-label="Scroll to About"
+        href="#services"
+        aria-label={t.hero.scrollAria}
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-xs tracking-[0.3em] text-mist uppercase sm:flex"
       >
-        Scroll
+        {t.hero.scroll}
         <span className="scroll-cue relative h-12 w-px overflow-hidden bg-line" />
       </a>
     </section>

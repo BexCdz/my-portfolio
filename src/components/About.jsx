@@ -1,15 +1,17 @@
-import { profile, strengths } from '../data'
+import { useData, useLang } from '../i18n'
 import ImagePlaceholder from './ImagePlaceholder'
 import Reveal from './Reveal'
 import Section from './Section'
 
 export default function About() {
+  const { profile, strengths } = useData()
+  const { lang, t } = useLang()
   return (
     <Section
       id="about"
       number="02"
-      label="About"
-      title={<>A career that started <em className="text-gradient">underwater</em></>}
+      label={t.about.label}
+      title={<>{t.about.title[0]} <em className="text-gradient">{t.about.title[1]}</em></>}
     >
       <div className="grid gap-14 md:grid-cols-12">
         <Reveal className="md:col-span-4">
@@ -22,7 +24,7 @@ export default function About() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-abyss">
               <ImagePlaceholder
                 src={profile.photo}
-                alt={`Portrait of ${profile.name}`}
+                alt={`${t.about.photoAlt} ${profile.name}`}
                 label="Your photo"
                 variant={3}
                 className="transition-transform duration-700 group-hover:scale-[1.03]"
@@ -34,6 +36,30 @@ export default function About() {
 
         <div className="md:col-span-8 md:pl-8">
           <Reveal className="space-y-6 text-lg leading-relaxed text-mist">
+            {lang === 'es' ? (
+              <>
+                <p>
+                  Soy {profile.firstName}. Empecé mi carrera como <span className="text-ink">buceadora profesional</span>,
+                  trabajando por todo el mundo y, más tarde, gestionando la seguridad y el cumplimiento normativo del buceo
+                  en un acuario del Reino Unido, donde las señales claras, la planificación cuidadosa y la calma lo son
+                  todo.
+                </p>
+                <p>
+                  Dar clases en España me enseñó que, si algo no está claro, la gente se pierde, y con las webs pasa lo
+                  mismo. Eso me llevó al desarrollo web. Me gradué en <span className="text-ink">SheCodes Front-End</span>{' '}
+                  en octubre de 2026, colaboro como desarrolladora frontend voluntaria en UKSEDS y participé en el NASA
+                  Space Apps Challenge de Barcelona. Ahora <span className="text-ink">diseño y desarrollo</span> webs
+                  para negocios locales de la zona de Barcelona.
+                </p>
+                <p>
+                  Además del código, soy responsable de Barcelona Connect en SWAN, la Space Women Alliance, y defiendo
+                  con orgullo a las <span className="text-ink">mujeres en la tecnología y el espacio</span>. También
+                  soy <span className="text-ink">mamá de dos peques</span>, lo que me ha enseñado a aprovechar cada hora y a
+                  mantener la calma en medio del caos.
+                </p>
+              </>
+            ) : (
+            <>
             <p>
               I&apos;m {profile.firstName}. I started my career as a{' '}
               <span className="text-ink">professional diver</span>, working all over the world and later managing
@@ -53,6 +79,8 @@ export default function About() {
               <span className="text-ink">mum of two</span>, which has taught me to use every hour well and stay
               calm in the chaos.
             </p>
+            </>
+            )}
           </Reveal>
 
           <dl className="mt-14 grid gap-4 sm:grid-cols-2">

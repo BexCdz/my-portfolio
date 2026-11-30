@@ -1,10 +1,12 @@
-import { skillGroups } from '../data'
+import { useData, useLang } from '../i18n'
 import Reveal from './Reveal'
 import Section from './Section'
 
 export default function Skills() {
+  const { skillGroups } = useData()
+  const { t } = useLang()
   return (
-    <Section id="skills" number="05" label="Skills" title={<>What I work <em className="text-gradient">with</em></>}>
+    <Section id="skills" number="05" label={t.skills.label} title={<>{t.skills.title[0]} <em className="text-gradient">{t.skills.title[1]}</em></>}>
       <div className="grid gap-6 sm:grid-cols-3 md:ml-[25%]">
         {skillGroups.map((g, i) => (
           <Reveal
