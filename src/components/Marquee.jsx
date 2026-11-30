@@ -1,11 +1,11 @@
 const items = [
   'Websites',
-  'Interfaces',
-  'Landing pages',
-  'Design systems',
-  'Accessibility',
-  'Responsive layouts',
-  'Prototypes',
+  'Cafés & restaurants',
+  'Shops & studios',
+  'Online bookings',
+  'Mobile-friendly',
+  'Found on Google',
+  'Website refreshes',
   'Attention to detail',
 ]
 

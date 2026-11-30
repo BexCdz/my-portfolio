@@ -4,7 +4,7 @@ import Section from './Section'
 
 export default function Skills() {
   return (
-    <Section id="skills" number="04" label="Skills" title={<>What I work <em className="text-gradient">with</em></>}>
+    <Section id="skills" number="05" label="Skills" title={<>What I work <em className="text-gradient">with</em></>}>
       <div className="grid gap-6 sm:grid-cols-3 md:ml-[25%]">
         {skillGroups.map((g, i) => (
           <Reveal

@@ -4,19 +4,20 @@ import { ArrowRightIcon } from './Icons'
 import { hasFinePointer, useReducedMotion } from './motion'
 
 const highlights = [
+  'Websites for local businesses',
+  'Mobile-friendly & fast',
+  'Based near Barcelona',
   'SheCodes Front-End graduate',
-  'NASA Space Apps 2026',
-  'UKSEDS volunteer developer',
-  'SWAN Barcelona Lead',
 ]
 
-const audiences =['small businesses', 'creatives', 'non-profits', 'start-ups', 'anyone with an idea']
+const audiences = ['cafés & restaurants', 'shops & boutiques', 'studios & salons', 'local services', 'anyone with an idea']
 
 const headline = [
-  { text: 'Thoughtful' },
+  { text: 'Beautiful' },
   { text: 'websites' },
-  { text: '&' },
-  { text: 'interfaces,' },
+  { text: 'for' },
+  { text: 'local' },
+  { text: 'businesses,' },
   { text: 'built' },
   { text: 'with' },
   { text: 'care.', accent: true },
@@ -32,13 +33,13 @@ function FloatingCards() {
       {/* Palette card */}
       <div className="absolute top-4 right-6 w-60" style={layer(18)}>
         <div className="glass float rounded-2xl p-5" style={{ animationDelay: '0s' }}>
-          <p className="text-xs tracking-widest text-mist uppercase">Palette</p>
+          <p className="text-xs tracking-widest text-mist uppercase">Brand palette</p>
           <div className="mt-4 flex gap-2">
-            {['#0B1120', '#7DD3E0', '#B8A4F0', '#EEF2F6'].map((c) => (
+            {['#9D3E1A', '#FFB59C', '#536252', '#FCF9F4'].map((c) => (
               <span key={c} className="h-10 w-10 rounded-full border border-white/10" style={{ background: c }} />
             ))}
           </div>
-          <p className="mt-3 font-mono text-[11px] text-mist">#7DD3E0 · #B8A4F0</p>
+          <p className="mt-3 font-mono text-[11px] text-mist">Terracotta · Sage · Sand</p>
         </div>
       </div>
 
@@ -49,7 +50,7 @@ function FloatingCards() {
           <p className="mt-2 font-serif text-6xl leading-none">
             A<span className="text-gradient italic">a</span>
           </p>
-          <p className="mt-3 text-xs text-mist">Instrument Serif / Inter</p>
+          <p className="mt-3 text-xs text-mist">Headlines with character</p>
         </div>
       </div>
 
@@ -57,15 +58,17 @@ function FloatingCards() {
       <div className="absolute right-0 bottom-6 w-64" style={layer(12)}>
         <div className="glass float rounded-2xl p-5" style={{ animationDelay: '-4.5s' }}>
           <div className="flex items-center justify-between">
-            <p className="text-sm">Dark mode</p>
-            <span className="flex h-6 w-11 items-center rounded-full bg-gradient-to-r from-accent to-lavender p-0.5">
-              <span className="ml-auto h-5 w-5 rounded-full bg-abyss" />
-            </span>
+            <p className="flex items-center gap-2 text-sm">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" /> Open today
+            </p>
+            <p className="text-xs text-mist">09:00 – 19:00</p>
           </div>
-          <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-accent to-lavender" />
+          <div className="mt-4 flex gap-2 text-[11px] text-mist">
+            <span className="rounded-full border border-white/10 px-2.5 py-1">Menu</span>
+            <span className="rounded-full border border-white/10 px-2.5 py-1">Find us</span>
+            <span className="rounded-full border border-white/10 px-2.5 py-1">Mobile ✓</span>
           </div>
-          <div className="mt-5 rounded-full bg-ink py-2 text-center text-xs font-medium text-abyss">Get started</div>
+          <div className="mt-4 rounded-full bg-gradient-to-r from-accent to-lavender py-2 text-center text-xs font-medium text-abyss">Book via WhatsApp</div>
         </div>
       </div>
     </div>
@@ -139,12 +142,12 @@ export default function Hero() {
               </span>
             </span>
             <span>
-              <span className="text-ink">{profile.name}</span> · Available for work
+              <span className="text-ink">{profile.name}</span> · Taking on new projects
             </span>
           </p>
 
           <h1 id="hero-heading" className="font-serif text-5xl leading-[1.05] sm:text-7xl">
-            <span className="sr-only">Thoughtful websites &amp; interfaces, built with care.</span>
+            <span className="sr-only">Beautiful websites for local businesses, built with care.</span>
             <span aria-hidden="true">
               {headline.map((w, i) => (
                 <span key={i} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-bottom">
@@ -172,8 +175,9 @@ export default function Hero() {
           </p>
 
           <p className="fade-in mt-8 max-w-xl leading-relaxed text-mist" style={{ animationDelay: '1050ms' }}>
-            I&apos;m a frontend developer with a keen eye for detail. I began my career as a professional diver
-            working all over the world, and I bring that same calm focus and clear communication to every project.
+            I design and build beautiful, mobile-friendly websites for cafés, shops, studios and local services around
+            Barcelona. With a keen eye for detail and a background in diving and teaching, I keep things calm, clear
+            and simple, from the first chat to launch day.
           </p>
 
           <div className="fade-in mt-12 flex flex-wrap items-center gap-8" style={{ animationDelay: '1200ms' }}>

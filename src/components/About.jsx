@@ -7,7 +7,7 @@ export default function About() {
   return (
     <Section
       id="about"
-      number="01"
+      number="02"
       label="About"
       title={<>A career that started <em className="text-gradient">underwater</em></>}
     >
@@ -45,7 +45,7 @@ export default function About() {
               the same way. That drew me to frontend development. I graduated from{' '}
               <span className="text-ink">SheCodes Front-End</span> in October 2026, volunteer as a frontend
               developer for UKSEDS, and competed in the NASA Space Apps Challenge in Barcelona. Now I{' '}
-              <span className="text-ink">design and build</span> sites and interfaces for anyone with an idea.
+              <span className="text-ink">design and build</span> websites for local businesses around Barcelona.
             </p>
             <p>
               Beyond code, I&apos;m Barcelona Connect Lead for SWAN, the Space Women Alliance, and a proud advocate

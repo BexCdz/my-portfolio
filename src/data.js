@@ -10,9 +10,9 @@ export const profile = {
   github: 'https://github.com/BexCdz',
   linkedin: 'https://www.linkedin.com/in/rebecca-sarah-pearce-607b90131/',
   cvUrl: '/cv.pdf', // not shown on the site for now (Download CV button removed)
-  photo: '/images/rebecca-portrait.webp',
-  avatar: '/images/rebecca-avatar.webp', // small face crop for the hero badge
-  contactPhoto: '/images/rebecca-casual.webp',
+  photo: '/images/rebecca-steps.webp',
+  avatar: '/images/rebecca-casual.webp', // small face crop for the hero badge
+  contactPhoto: '/images/rebecca-avatar-portrait.webp',
 }
 
 export const certificates = [
@@ -32,7 +32,34 @@ export const certificates = [
   },
 ]
 
+export const services = [
+  {
+    title: 'A new website',
+    text: 'A beautiful, custom website designed around your business and your customers. Looks great on phones from day one.',
+  },
+  {
+    title: 'A website refresh',
+    text: 'Give an outdated site a modern look that is faster, clearer and easier for customers to use.',
+  },
+  {
+    title: 'Bookings & enquiries',
+    text: 'WhatsApp booking buttons, contact forms, menus, opening hours and maps, so customers can reach you in one tap.',
+  },
+  {
+    title: 'Get found locally',
+    text: 'Fast, well-built pages with search-engine basics, plus help setting up your Google Business Profile.',
+  },
+]
+
+export const workSteps = [
+  { title: 'Chat', text: 'A relaxed, no-pressure conversation about your business, your customers and what you need.' },
+  { title: 'Design', text: 'I design your site and share it with you, so you can see and shape it before anything is built.' },
+  { title: 'Build', text: 'I build it to be fast, mobile-friendly and accessible, and keep you updated along the way.' },
+  { title: 'Launch & support', text: 'We go live together. I show you how to make simple updates, and I am here if you need help.' },
+]
+
 export const navLinks = [
+  { id: 'services', label: 'Services' },
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
@@ -44,6 +71,44 @@ export const navLinks = [
 // liveUrl / githubUrl: set to null to hide a link
 // featured: shows full width with a screenshot gallery (gallery[0] is the main image)
 export const projects = [
+  {
+    featured: true,
+    badge: 'Featured design concept',
+    title: 'Aura & Brisa',
+    type: 'Design concept · Beachfront brunch café, Salou',
+    description:
+      'A warm, editorial website concept for a fictional beachfront brunch café on the Costa Daurada. Terracotta and sage palette, Playfair Display headlines, a filterable menu, an atmosphere gallery and easy WhatsApp booking, designed to feel like a sunny morning by the sea, on desktop and mobile.',
+    highlightsLabel: 'Design decisions',
+    // TODO: tweak these in your own words
+    highlights: [
+      'A terracotta, sand and sage palette taken from the Mediterranean coast, so the site feels like the place itself',
+      'Playfair Display headlines with DM Sans body text: editorial and warm, but easy to read on a phone in the sun',
+      'Opening hours, location and a “Book via WhatsApp” button kept one tap away, because that is how local customers in Spain actually book',
+      'A filterable menu with prices and dietary tags, so visitors can decide before they arrive',
+      'A dedicated mobile layout with a bottom navigation bar, so it is easy to browse one-handed',
+    ],
+    stack: ['Google Stitch', 'Tailwind CSS', 'HTML', 'Responsive design', 'UI design'],
+    // Shows a live, scaled-down preview of the page itself
+    previewUrl: '/designs/aura-brisa/index.html',
+    previewMobile: '/designs/aura-brisa/images/mobile-full.webp', // tall full-page mobile screenshot
+    liveUrl: '/designs/aura-brisa/index.html',
+    liveLabel: 'View Live Design',
+    githubUrl: null,
+  },
+  {
+    title: 'Aura Coastal Studio',
+    type: 'Design concept · Hair, skin & wellness studio, Costa Brava',
+    description:
+      'A serene website concept for a fictional hair, skin and wellness studio in Cadaqués. Soft linen and sand tones, elegant serif type, a clear menu of treatments with prices and timings, client reviews and a bilingual WhatsApp concierge, designed to feel like a calm retreat by the sea, on desktop and mobile.',
+    stack: ['Google Stitch', 'UI design', 'Responsive design', 'Branding'],
+    // Full-page screenshots: they scroll on hover (desktop in the frame, mobile in the phone)
+    previewImage: '/designs/aura-coastal-studio/desktop-full.webp',
+    previewAlt: 'Aura Coastal Studio website design: hero, menu of services, philosophy, reviews and location sections',
+    previewMobile: '/designs/aura-coastal-studio/mobile-full.webp',
+    liveUrl: '/designs/aura-coastal-studio/desktop-full.webp',
+    liveLabel: 'View Full Design',
+    githubUrl: null,
+  },
   {
     featured: true,
     title: 'Moon Care',

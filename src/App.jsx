@@ -6,6 +6,7 @@ import Marquee from './components/Marquee'
 import Navbar from './components/Navbar'
 import Projects from './components/Projects'
 import ScrollProgress from './components/ScrollProgress'
+import Services from './components/Services'
 import Skills from './components/Skills'
 import { profile } from './data'
 
@@ -25,6 +26,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Marquee />
+        <Services />
         <About />
         <Projects />
         <Experience />

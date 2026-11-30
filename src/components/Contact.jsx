@@ -13,17 +13,17 @@ export default function Contact() {
   return (
     <Section
       id="contact"
-      number="05"
+      number="06"
       label="Contact"
       title={<>Let&apos;s work <em className="text-gradient">together</em></>}
-      intro="Whether you're hiring, need a website, or just want to say hello, I'd love to hear from you."
+      intro="Tell me about your business and what you have in mind. Whether it's a brand-new website or a refresh, I'd love to hear from you."
     >
       <Reveal className="grid items-center gap-14 md:grid-cols-12">
         <div className="flex items-center gap-5 md:col-span-4">
           <div className="shrink-0 rounded-full bg-gradient-to-br from-accent to-lavender p-[2px]">
             <img
               src={profile.contactPhoto}
-              alt={`${profile.name}, smiling, sitting on old stone steps`}
+              alt={`${profile.name}, smiling`}
               className="h-28 w-28 rounded-full border-2 border-abyss object-cover object-top"
             />
           </div>

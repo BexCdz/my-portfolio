@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projects } from '../data'
 import { ArrowRightIcon } from './Icons'
 import ImagePlaceholder from './ImagePlaceholder'
@@ -82,14 +82,61 @@ function Stack({ items }) {
 }
 
 function FeaturedProject({ p, reverse }) {
+  return (
+    <Reveal as="article" className="group/featured grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className={`lg:col-span-7 ${reverse ? 'lg:order-2' : ''}`}>
+        {p.previewUrl || p.previewImage ? (
+          <div className="group">
+            <TiltFrame aspect="aspect-[16/10]">
+              <PreviewWithPhone p={p} />
+            </TiltFrame>
+            <p className="mt-4 text-xs text-mist">Hover to scroll through the desktop and mobile designs · click to open the full design</p>
+          </div>
+        ) : (
+          <FeaturedGallery p={p} />
+        )}
+      </div>
+
+      <div className="lg:col-span-5">
+        <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs tracking-[0.15em] text-accent uppercase">
+          <span aria-hidden="true">✦</span> {p.badge ?? 'Featured project'}
+        </p>
+        <h3 className="mt-5 font-serif text-5xl">{p.title}</h3>
+        <p className="mt-2 text-sm text-lavender">{p.type}</p>
+        <p className="mt-5 leading-relaxed text-mist">{p.description}</p>
+        {p.role && (
+          <p className="mt-4 border-l-2 border-lavender/60 pl-4 text-sm leading-relaxed text-ink/90">
+            <span className="text-lavender">My role · </span>
+            {p.role}
+          </p>
+        )}
+
+        {p.highlightsLabel && <p className="mt-6 text-xs tracking-[0.2em] text-lavender uppercase">{p.highlightsLabel}</p>}
+        <ul className={`${p.highlightsLabel ? 'mt-3' : 'mt-6'} space-y-3`}>
+          {p.highlights.map((h) => (
+            <li key={h} className="flex gap-3 text-sm leading-relaxed text-ink/90">
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-accent to-lavender" />
+              {h}
+            </li>
+          ))}
+        </ul>
+
+        <Stack items={p.stack} />
+        <Links p={p} />
+      </div>
+    </Reveal>
+  )
+}
+
+// Main screenshot + thumbnail strip + full-size viewer
+function FeaturedGallery({ p }) {
   const [active, setActive] = useState(0)
   const [viewer, setViewer] = useState(null)
   const main = p.gallery[active]
   const cols = p.gallery.length > 6 ? 'grid-cols-7' : 'grid-cols-6'
 
   return (
-    <Reveal as="article" className="group/featured grid gap-10 lg:grid-cols-12 lg:gap-14">
-      <div className={`lg:col-span-7 ${reverse ? 'lg:order-2' : ''}`}>
+    <>
         <div className="group">
           <button
             type="button"
@@ -134,37 +181,9 @@ function FeaturedProject({ p, reverse }) {
             </li>
           ))}
         </ul>
-      </div>
-
-      <div className="lg:col-span-5">
-        <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs tracking-[0.15em] text-accent uppercase">
-          <span aria-hidden="true">✦</span> Featured project
-        </p>
-        <h3 className="mt-5 font-serif text-5xl">{p.title}</h3>
-        <p className="mt-2 text-sm text-lavender">{p.type}</p>
-        <p className="mt-5 leading-relaxed text-mist">{p.description}</p>
-        {p.role && (
-          <p className="mt-4 border-l-2 border-lavender/60 pl-4 text-sm leading-relaxed text-ink/90">
-            <span className="text-lavender">My role · </span>
-            {p.role}
-          </p>
-        )}
-
-        <ul className="mt-6 space-y-3">
-          {p.highlights.map((h) => (
-            <li key={h} className="flex gap-3 text-sm leading-relaxed text-ink/90">
-              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-accent to-lavender" />
-              {h}
-            </li>
-          ))}
-        </ul>
-
-        <Stack items={p.stack} />
-        <Links p={p} />
-      </div>
 
       <Lightbox images={p.gallery} index={viewer} onChange={setViewer} onClose={() => setViewer(null)} />
-    </Reveal>
+    </>
   )
 }
 
@@ -192,11 +211,129 @@ function PhoneScreens({ screens }) {
   )
 }
 
+// Live, scaled-down preview of a real page (rendered at desktop width).
+// On hover it slowly scrolls through the design.
+const PREVIEW_WIDTH = 1280
+function LivePreview({ url, title }) {
+  const box = useRef(null)
+  const frame = useRef(null)
+  const raf = useRef(0)
+  const [scale, setScale] = useState(0.3)
+  const reduced = useReducedMotion()
+
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / PREVIEW_WIDTH))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const win = () => {
+    try {
+      return frame.current?.contentWindow
+    } catch {
+      return null
+    }
+  }
+  const scrollTo = (dir) => {
+    cancelAnimationFrame(raf.current)
+    const w = win()
+    if (!w || reduced) return
+    const step = () => {
+      const max = w.document.documentElement.scrollHeight - w.innerHeight
+      const next = dir > 0 ? Math.min(max, w.scrollY + 3) : Math.max(0, w.scrollY - 24)
+      w.scrollTo(0, next)
+      if ((dir > 0 && next < max) || (dir < 0 && next > 0)) raf.current = requestAnimationFrame(step)
+    }
+    raf.current = requestAnimationFrame(step)
+  }
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
+
+  return (
+    <div
+      ref={box}
+      className="relative h-full w-full overflow-hidden bg-white"
+      onPointerEnter={() => scrollTo(1)}
+      onPointerLeave={() => scrollTo(-1)}
+    >
+      <iframe
+        ref={frame}
+        src={url}
+        title={`Live preview of ${title}`}
+        loading="lazy"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"
+        style={{ width: PREVIEW_WIDTH, height: `${100 / scale}%`, transform: `scale(${scale})` }}
+      />
+    </div>
+  )
+}
+
+// A tall full-page screenshot that scrolls to its bottom while the card is hovered.
+// The scroll distance is worked out from the image's real proportions.
+function ScrollingImage({ src, alt = '', seconds = 10, className = '' }) {
+  const box = useRef(null)
+  const [shift, setShift] = useState(0)
+
+  const measure = (img) => {
+    const el = box.current
+    if (!el || !img.naturalWidth) return
+    const imgHeight = el.clientWidth * (img.naturalHeight / img.naturalWidth)
+    setShift(Math.max(0, 1 - el.clientHeight / imgHeight) * 100)
+  }
+
+  return (
+    <span ref={box} className={`block overflow-hidden ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onLoad={(e) => measure(e.currentTarget)}
+        style={{ '--shift': `-${shift}%`, transitionDuration: `${seconds}s` }}
+        className="block w-full transition-transform ease-linear group-hover:[transform:translateY(var(--shift))] motion-reduce:transition-none"
+      />
+    </span>
+  )
+}
+
+// Desktop preview (live page or full-page screenshot) with an optional phone showing the mobile layout.
+// On hover both scroll through their designs; click opens the live page or the full-size design.
+function PreviewWithPhone({ p }) {
+  const href = p.previewUrl ?? p.previewImage
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="relative block h-full w-full"
+      aria-label={`Open the ${p.title} design (opens in new tab)`}
+    >
+      {p.previewUrl ? (
+        <LivePreview url={p.previewUrl} title={p.title} />
+      ) : (
+        <ScrollingImage src={p.previewImage} alt={p.previewAlt ?? `${p.title} desktop design`} seconds={14} className="h-full w-full bg-white" />
+      )}
+      {p.previewMobile && (
+        <span
+          aria-hidden="true"
+          className="absolute right-[4%] bottom-[6%] block aspect-[9/19] w-[22%] max-w-[150px] overflow-hidden rounded-[14px] border-[3px] border-[#1c1c19] bg-white shadow-2xl shadow-black/50 transition-transform duration-500 group-hover:-translate-y-1"
+        >
+          <ScrollingImage src={p.previewMobile} seconds={9} className="h-full w-full" />
+        </span>
+      )}
+    </a>
+  )
+}
+
 function ProjectCard({ p, i }) {
   return (
     <article className="group">
       <TiltFrame>
-        {p.screens ? (
+        {p.previewUrl || p.previewImage ? (
+          <PreviewWithPhone p={p} />
+        ) : p.screens ? (
           <PhoneScreens screens={p.screens} />
         ) : (
           <ImagePlaceholder
@@ -225,7 +362,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      number="02"
+      number="03"
       label="Projects"
       title={<>Selected <em className="text-gradient">work</em></>}
       intro="Websites and interfaces designed and built with attention to every detail."

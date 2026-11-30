@@ -36,7 +36,7 @@ export default function Experience() {
   return (
     <Section
       id="experience"
-      number="03"
+      number="04"
       label="Experience"
       title={<>The route that led me <em className="text-gradient">here</em></>}
       intro="Every role before code taught me something I use when building interfaces today."
