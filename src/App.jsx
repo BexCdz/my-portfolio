@@ -41,7 +41,8 @@ export default function App() {
       <footer className="border-t border-line py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-sm text-mist sm:flex-row">
           <p>© {year} {profile.name}</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a href="/privacy.html" className="link-underline pb-0.5 hover:text-ink">{t.privacy}</a>
             {analyticsEnabled && (
               <button
                 type="button"

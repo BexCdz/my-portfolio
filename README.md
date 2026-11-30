@@ -38,6 +38,8 @@ Deploy to **Netlify** or **Vercel** (build command `npm run build`, publish dire
 
 ## Contact form (Netlify Forms)
 
+> Currently removed from the site. The code is in git history (commit 22efa13) if you want it back.
+
 The contact form posts to **Netlify Forms** when the site is hosted on Netlify. To get messages by email:
 Netlify > Site configuration > Forms > Form notifications > **Add notification > Email** (use your address).
 Anywhere else (e.g. `npm run dev`), the form falls back to opening the visitor's email app.

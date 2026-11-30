@@ -7,6 +7,7 @@ import * as es from './data.es'
 const ui = {
   en: {
     skip: 'Skip to content',
+    privacy: 'Privacy policy',
     backToTop: 'Back to top',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
@@ -128,6 +129,7 @@ const ui = {
 
   es: {
     skip: 'Saltar al contenido',
+    privacy: 'Política de privacidad',
     backToTop: 'Volver arriba',
     menuOpen: 'Abrir menú',
     menuClose: 'Cerrar menú',

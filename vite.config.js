@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         thanks: resolve(import.meta.dirname, 'thank-you.html'),
+        privacy: resolve(import.meta.dirname, 'privacy.html'),
       },
     },
   },

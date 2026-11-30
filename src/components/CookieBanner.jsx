@@ -29,7 +29,10 @@ export default function CookieBanner() {
       className="fixed inset-x-4 bottom-4 z-[55] mx-auto max-w-xl rounded-2xl border border-line bg-surface/95 p-5 shadow-2xl shadow-black/50 backdrop-blur sm:inset-x-6"
     >
       <p className="font-serif text-xl">{t.cookies.title}</p>
-      <p className="mt-2 text-sm leading-relaxed text-mist">{t.cookies.text}</p>
+      <p className="mt-2 text-sm leading-relaxed text-mist">
+        {t.cookies.text}{' '}
+        <a href="/privacy.html" className="underline decoration-accent/60 underline-offset-2 hover:text-ink">{t.privacy}</a>
+      </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"
