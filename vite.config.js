@@ -11,7 +11,6 @@ export default defineConfig({
       // Two pages: the main site and the "message received" page shown after the contact form
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
-        thanks: resolve(import.meta.dirname, 'thank-you.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
       },
     },

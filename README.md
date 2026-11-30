@@ -50,12 +50,8 @@ Set `gaMeasurementId` in `src/data.js` (e.g. `'G-ABC123XYZ'`). Analytics then lo
 
 | Event | When |
 | --- | --- |
-| `generate_lead` | Contact form sent successfully |
 | `contact_whatsapp` | WhatsApp button clicked (`location`: floating_button / services / contact) |
 | `contact_email` | Email link clicked |
 
-In GA4, mark `generate_lead` as a **key event** to see it as a conversion.
+In GA4, mark `contact_whatsapp` as a **key event** to count WhatsApp messages as conversions.
 
-## "Message received" page
-
-After a successful contact-form message, visitors go to **`/thank-you.html`** (English or Spanish). Use `https://YOUR-DOMAIN/thank-you.html` as the conversion / "contact received" page in Google Ads or Analytics. The page is hidden from search results.
