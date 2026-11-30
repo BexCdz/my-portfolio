@@ -8,6 +8,7 @@ export const profile = {
   location: 'Based near Barcelona, Spain · Open to remote',
   email: 'rspearce92@gmail.com',
   whatsapp: '+34711030502', // shown as a WhatsApp chat button (leave empty to hide)
+  gaMeasurementId: '', // TODO: your Google Analytics 4 ID, e.g. 'G-ABC123XYZ' (turns on analytics + cookie banner)
   github: 'https://github.com/BexCdz',
   linkedin: 'https://www.linkedin.com/in/rebecca-sarah-pearce-607b90131/',
   cvUrl: '/cv.pdf', // not shown on the site for now (Download CV button removed)

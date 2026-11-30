@@ -1,3 +1,4 @@
+import { track } from '../analytics'
 import { useData, useLang, useWhatsAppLink } from '../i18n'
 import { ArrowRightIcon } from './Icons'
 import Reveal from './Reveal'
@@ -77,6 +78,7 @@ export default function Services() {
             href={whatsapp}
             target="_blank"
             rel="noreferrer"
+            onClick={() => track('contact_whatsapp', { location: 'services' })}
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-white transition-transform duration-300 hover:-translate-y-0.5"
           >
             <WhatsAppIcon className="h-5 w-5" />

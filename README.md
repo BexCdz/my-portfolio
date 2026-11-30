@@ -35,3 +35,25 @@ All text, links, projects, timeline entries, certificates and skills live in **`
 ## Deploying
 
 Deploy to **Netlify** or **Vercel** (build command `npm run build`, publish directory `dist`). Then, in `index.html`, replace `https://YOUR-DOMAIN` with the site's address so link previews show the image.
+
+## Contact form (Netlify Forms)
+
+The contact form posts to **Netlify Forms** when the site is hosted on Netlify. To get messages by email:
+Netlify > Site configuration > Forms > Form notifications > **Add notification > Email** (use your address).
+Anywhere else (e.g. `npm run dev`), the form falls back to opening the visitor's email app.
+
+## Google Analytics
+
+Set `gaMeasurementId` in `src/data.js` (e.g. `'G-ABC123XYZ'`). Analytics then loads **only after the visitor accepts** the cookie banner (GDPR). Events sent:
+
+| Event | When |
+| --- | --- |
+| `generate_lead` | Contact form sent successfully |
+| `contact_whatsapp` | WhatsApp button clicked (`location`: floating_button / services / contact) |
+| `contact_email` | Email link clicked |
+
+In GA4, mark `generate_lead` as a **key event** to see it as a conversion.
+
+## "Message received" page
+
+After a successful contact-form message, visitors go to **`/thank-you.html`** (English or Spanish). Use `https://YOUR-DOMAIN/thank-you.html` as the conversion / "contact received" page in Google Ads or Analytics. The page is hidden from search results.

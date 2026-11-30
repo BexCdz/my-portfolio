@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from '../analytics'
 import { useLang, useWhatsAppLink } from '../i18n'
 
 export const WhatsAppIcon = (props) => (
@@ -26,6 +27,7 @@ export default function WhatsAppButton() {
       href={href}
       target="_blank"
       rel="noreferrer"
+      onClick={() => track('contact_whatsapp', { location: 'floating_button' })}
       aria-label={`${t.whatsapp.float} (${t.projects.newTab.replace(/[()]/g, '')})`}
       className={`group fixed right-5 bottom-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-lg shadow-black/40 transition-all duration-300 hover:scale-105 hover:pr-5 sm:right-8 sm:bottom-8 ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
