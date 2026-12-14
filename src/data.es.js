@@ -57,6 +57,21 @@ export const navLinks = [
 
 export const projects = [
   {
+    // Topo Tipi
+    badge: 'Proyecto para cliente',
+    type: 'Web para cliente · Alquiler de tiendas campana para fiestas, Costa Daurada',
+    description:
+      'Una web de reservas trilingüe para un pequeño negocio de alquiler de tiendas campana en Albinyana. Responde a las dudas de los clientes antes de que pregunten, calcula al instante el precio según la población y convierte las visitas en reservas con un mensaje de WhatsApp ya escrito, en ordenador y en móvil.',
+    highlights: [
+      'Una calculadora de precios al instante: 25 poblaciones en cuatro zonas de entrega, con el precio, la reserva y la fianza',
+      'Un formulario que escribe toda la solicitud en WhatsApp, así el cliente solo tiene que enviarla, sin servidor',
+      'Totalmente trilingüe: inglés, castellano y catalán, incluidos la calculadora y el mensaje de WhatsApp',
+      'Planos a escala en SVG, una lista de comprobación y una tabla de fianza clara para evitar sorpresas',
+      'Un topo dibujado a mano que entra caminando en la tienda del logo, respetando la opción de reducir el movimiento',
+    ],
+    liveLabel: 'Ver web en vivo',
+  },
+  {
     // Brisa Brunch Club
     badge: 'Concepto de diseño destacado',
     type: 'Concepto de diseño · Brunch frente al mar, Salou',

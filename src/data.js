@@ -75,6 +75,27 @@ export const navLinks = [
 export const projects = [
   {
     featured: true,
+    badge: 'Client project',
+    title: 'Topo Tipi',
+    type: 'Client website · Bell tent party hire, Costa Daurada',
+    description:
+      'A trilingual booking website for a small bell tent hire business based in Albinyana. It answers customers’ questions before they ask, prices any party instantly by town, and turns visitors into bookings with a pre-written WhatsApp message, on desktop and mobile.',
+    highlights: [
+      'An instant price calculator: 25 towns mapped to four delivery zones, showing the hire price, booking fee and deposit',
+      'A booking form that writes the whole request into WhatsApp, so the customer just presses send, with no back-end needed',
+      'Fully trilingual: English, Spanish and Catalan, including the calculator and the WhatsApp message',
+      'To-scale SVG floor plans, a pre-booking checklist and a clear deposit table to set expectations',
+      'A hand-drawn mole mascot (“topo” means mole) who walks into the logo tent, with full reduced-motion support',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'SVG', 'i18n', 'Schema.org', 'Netlify'],
+    // Live, scaled-down preview of the case study page
+    previewUrl: '/designs/topo-tipi/index.html',
+    liveUrl: 'https://topotipi.netlify.app/',
+    liveLabel: 'Visit Live Site',
+    githubUrl: null,
+  },
+  {
+    featured: true,
     badge: 'Featured design concept',
     title: 'Brisa Brunch Club',
     type: 'Design concept · Beachfront brunch café, Salou',
